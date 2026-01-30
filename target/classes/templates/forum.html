@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="GameJab Forum - Discuss games and connect with the community." />
+    <title>GameJab - If You're Confused What To Nab</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/assets/styles.css}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script th:inline="javascript">window.__ctx = /*[[@{/}]]*/ '';</script>
+</head>
+
+<body>
+    <div th:replace="~{fragments/topbar :: topbar}"></div>
+
+    <main class="container">
+        <!-- Header -->
+        <div class="section-header mt-lg">
+            <h1>
+                <i class="fa-solid fa-comments" style="color: var(--accent);"></i>
+                <span th:if="${game != null}" th:text="${game.name + ' Forum'}">Game Forum</span>
+                <span th:unless="${game != null}">Community Forum</span>
+            </h1>
+            <a th:if="${game != null}" class="btn" th:href="@{/game(id=${game.id})}">
+                <i class="fa-solid fa-arrow-left"></i> Back to Game
+            </a>
+        </div>
+
+        <!-- Messages -->
+        <div th:if="${success}" class="msg ok mt-md">
+            <i class="fa-solid fa-circle-check"></i> <span th:text="${success}"></span>
+        </div>
+        <div th:if="${error}" class="msg bad mt-md">
+            <i class="fa-solid fa-circle-exclamation"></i> <span th:text="${error}"></span>
+        </div>
+
+        <div class="split mt-lg">
+            <!-- Posts List -->
+            <div>
+                <div th:if="${#lists.isEmpty(posts)}" class="empty-state panel">
+                    <i class="fa-regular fa-comments"></i>
+                    <p>No posts yet. Be the first to start a discussion!</p>
+                </div>
+
+                <div th:unless="${#lists.isEmpty(posts)}" style="display: grid; gap: var(--space-md);">
+                    <article th:each="post : ${posts}" class="panel forum-post">
+                        <div class="pad">
+                            <div class="post-header">
+                                <h3 style="margin: 0;" th:text="${post.title}">Post Title</h3>
+                                <span class="pill">
+                                    <i class="fa-regular fa-comment"></i> <span th:text="${post.replyCount}">0</span>
+                                    replies
+                                </span>
+                            </div>
+                            <div class="mini" style="margin: var(--space-xs) 0 var(--space-sm);">
+                                <i class="fa-solid fa-user"></i> <span th:text="${post.username}">User</span>
+                                <span style="margin-left: var(--space-sm);">•</span>
+                                <i class="fa-regular fa-clock" style="margin-left: var(--space-sm);"></i> <span
+                                    th:text="${post.createdAt}">Date</span>
+                            </div>
+                            <p class="post-content" th:text="${post.content}">Post content...</p>
+
+                            <!-- Replies -->
+                            <div th:if="${post.replies != null and !post.replies.isEmpty()}" class="replies">
+                                <div th:each="reply : ${post.replies}" class="reply">
+                                    <div class="mini">
+                                        <strong th:text="${reply.username}">User</strong>
+                                        <span style="margin-left: var(--space-sm);">• <span
+                                                th:text="${reply.createdAt}">Date</span></span>
+                                    </div>
+                                    <p th:text="${reply.content}" style="margin: var(--space-xs) 0 0;">Reply text</p>
+                                </div>
+                            </div>
+
+                            <!-- Reply Form (logged in only) -->
+                            <div th:if="${session.userId != null}" style="margin-top: var(--space-md);">
+                                <form th:action="@{/forum/reply}" method="post" class="form"
+                                    style="display: flex; gap: var(--space-sm);">
+                                    <input type="hidden" name="postId" th:value="${post.id}" />
+                                    <input type="hidden" name="gameId" th:value="${gameId}" th:if="${gameId != null}" />
+                                    <input name="content" required placeholder="Write a reply..." style="flex: 1;"
+                                        maxlength="1000" />
+                                    <button type="submit" class="btn primary">
+                                        <i class="fa-solid fa-reply"></i> Reply
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Create Post Sidebar -->
+            <aside class="panel">
+                <div class="pad">
+                    <h3 style="margin: 0 0 var(--space-md);">
+                        <i class="fa-solid fa-pen" style="color: var(--accent);"></i> New Post
+                    </h3>
+
+                    <div th:if="${session.userId != null}">
+                        <form th:action="@{/forum}" method="post" class="form">
+                            <input type="hidden" name="gameId" th:value="${gameId}" th:if="${gameId != null}" />
+                            <div>
+                                <label for="title">Title</label>
+                                <input id="title" name="title" required maxlength="200" placeholder="Post title" />
+                            </div>
+                            <div>
+                                <label for="content">Content</label>
+                                <textarea id="content" name="content" required rows="5" maxlength="2000"
+                                    placeholder="What's on your mind?"></textarea>
+                            </div>
+                            <button type="submit" class="btn primary" style="width: 100%;">
+                                <i class="fa-solid fa-paper-plane"></i> Create Post
+                            </button>
+                        </form>
+                    </div>
+
+                    <div th:unless="${session.userId != null}" class="empty-state" style="padding: var(--space-lg);">
+                        <i class="fa-solid fa-lock"></i>
+                        <p>Please log in to create posts</p>
+                        <a class="btn primary" th:href="@{/login}">
+                            <i class="fa-solid fa-right-to-bracket"></i> Login
+                        </a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <script th:src="@{/assets/app.js}"></script>
+</body>
+
+</html>

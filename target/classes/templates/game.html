@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    th:content="'View details, reviews, and forum discussions for ' + ${game?.name} + ' on GameJab.'" />
+  <title>GameJab - If You're Confused What To Nab</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/assets/styles.css}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script th:inline="javascript">window.__ctx = /*[[@{/}]]*/ '';</script>
+</head>
+
+<body>
+  <div th:replace="~{fragments/topbar :: topbar}"></div>
+
+  <main class="container">
+    <!-- Game Not Found -->
+    <div th:if="${game == null}" class="panel mt-lg">
+      <div class="pad">
+        <div class="msg bad">
+          <i class="fa-solid fa-circle-exclamation"></i> Game not found. It may have been removed or the link is
+          incorrect.
+        </div>
+        <a class="btn mt-md" th:href="@{/}">
+          <i class="fa-solid fa-arrow-left"></i> Back to Games
+        </a>
+      </div>
+    </div>
+
+    <!-- Game Found -->
+    <div th:if="${game != null}" class="split" style="margin-top: var(--space-xl);">
+      <!-- Main Content -->
+      <article class="panel">
+        <div class="pad">
+          <!-- Game Header -->
+          <div class="tag">
+            <span class="pill"><i class="fa-solid fa-tag"></i> <span th:text="${game.genre}">Genre</span></span>
+            <span class="pill"><i class="fa-regular fa-calendar"></i> <span
+                th:text="${game.releaseYear}">Year</span></span>
+          </div>
+          <h1 style="margin: var(--space-md) 0 var(--space-sm);" th:text="${game.name}">Game Name</h1>
+          <p style="margin: 0; color: var(--text-muted); line-height: 1.7;" th:text="${game.description}">Description
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="row" style="margin-top: var(--space-lg);">
+            <div class="row" style="gap: var(--space-sm);">
+              <a th:if="${game.ignLink != null and !game.ignLink.isEmpty()}" class="btn" th:href="${game.ignLink}"
+                target="_blank" rel="noreferrer">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> IGN
+              </a>
+              <a th:if="${game.steamLink != null and !game.steamLink.isEmpty()}" class="btn" th:href="${game.steamLink}"
+                target="_blank" rel="noreferrer">
+                <i class="fa-brands fa-steam"></i> Steam
+              </a>
+            </div>
+            <a class="btn primary" th:href="@{/forum(gameId=${game.id})}">
+              <i class="fa-solid fa-comments"></i> Game Forum
+            </a>
+          </div>
+
+          <div class="hr"></div>
+
+          <!-- Reviews Section -->
+          <div class="row">
+            <h2 style="margin: 0; font-size: var(--font-size-xl);">
+              <i class="fa-solid fa-star" style="color: var(--accent);"></i> Reviews
+            </h2>
+            <a th:if="${session.userId != null}" class="btn primary" th:href="@{/review(gameId=${game.id})}"
+              id="write-review-btn">
+              <i class="fa-solid fa-pen"></i> <span
+                th:text="${myReview != null ? 'Edit my review' : 'Write a review'}">Write a review</span>
+            </a>
+            <a th:unless="${session.userId != null}" class="btn" th:href="@{/login}">
+              <i class="fa-solid fa-right-to-bracket"></i> Login to review
+            </a>
+          </div>
+
+          <!-- Messages -->
+          <div th:if="${param.msg}" class="msg ok mt-md">
+            <i class="fa-solid fa-circle-check"></i> <span th:text="${param.msg}"></span>
+          </div>
+          <div th:if="${param.err}" class="msg bad mt-md">
+            <i class="fa-solid fa-circle-exclamation"></i> <span th:text="${param.err}"></span>
+          </div>
+
+          <!-- Reviews List -->
+          <div style="margin-top: var(--space-lg); display: grid; gap: var(--space-md);">
+            <article th:each="r : ${reviews}" class="review-item">
+              <div class="review-header">
+                <div>
+                  <strong th:text="${r.username}">Username</strong>
+                  <span class="mini" style="margin-left: var(--space-sm);">• <span
+                      th:text="${r.createdAt}">Date</span></span>
+                </div>
+                <div class="star-rating">
+                  <th:block th:each="star : ${#numbers.sequence(1, 5)}">
+                    <i th:if="${star <= r.rating}" class="fa-solid fa-star"></i>
+                    <i th:unless="${star <= r.rating}" class="fa-regular fa-star star-empty"></i>
+                  </th:block>
+                </div>
+              </div>
+              <div class="review-content" th:text="${r.reviewText}">Review text</div>
+            </article>
+
+            <div th:if="${#lists.isEmpty(reviews)}" class="empty-state">
+              <i class="fa-regular fa-comment-dots"></i>
+              <p>No reviews yet. Be the first to share your thoughts!</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sidebar -->
+      <aside class="panel">
+        <div class="pad">
+          <div class="row">
+            <h3 style="margin: 0;">
+              <i class="fa-solid fa-message" style="color: var(--accent);"></i> Latest Posts
+            </h3>
+            <a class="btn" th:href="@{/forum(gameId=${game.id})}">View all</a>
+          </div>
+          <div class="hr"></div>
+          <div style="display: grid; gap: var(--space-md);">
+            <div th:each="p : ${forumPosts}" class="msg">
+              <div><strong th:text="${p.title}">Post title</strong></div>
+              <div class="mini">by <span th:text="${p.username}">User</span> • <span
+                  th:text="${p.createdAt}">Date</span></div>
+              <div style="margin-top: var(--space-sm); color: var(--text-muted); font-size: var(--font-size-sm);"
+                th:text="${#strings.abbreviate(p.content, 100)}">Content preview</div>
+            </div>
+
+            <div th:if="${#lists.isEmpty(forumPosts)}" class="empty-state" style="padding: var(--space-lg);">
+              <i class="fa-regular fa-comments"></i>
+              <p>No posts yet. Start the conversation!</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div th:replace="~{fragments/footer :: footer}"></div>
+  <script th:src="@{/assets/app.js}"></script>
+</body>
+
+</html>

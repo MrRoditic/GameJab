@@ -1,0 +1,22 @@
+INSERT INTO games (name, genre, release_year, description, ign_link, steam_link) VALUES
+('Elden Ring', 'Action RPG', 2022, 'Open-world action RPG with challenging combat and deep exploration.', 'https://www.ign.com/games/elden-ring', 'https://store.steampowered.com/app/1245620/ELDEN_RING/'),
+('The Witcher 3: Wild Hunt', 'RPG', 2015, 'Story-rich open-world RPG where choices matter and monsters don''t forgive.', 'https://www.ign.com/games/the-witcher-3-wild-hunt', 'https://store.steampowered.com/app/292030/The_Witcher_3_Wild_Hunt/'),
+('Minecraft', 'Sandbox', 2011, 'Build, survive, and explore in a blocky world limited only by creativity.', 'https://www.ign.com/games/minecraft', 'https://store.steampowered.com/app/1623730/Minecraft/'),
+('Grand Theft Auto V', 'Action', 2013, 'A massive open-world crime saga with heists, chaos, and three protagonists.', 'https://www.ign.com/games/grand-theft-auto-v', 'https://store.steampowered.com/app/271590/Grand_Theft_Auto_V/'),
+('Red Dead Redemption 2', 'Action Adventure', 2018, 'Cinematic outlaw epic with a living world and unforgettable characters.', 'https://www.ign.com/games/red-dead-redemption-2', 'https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/'),
+('Baldur''s Gate 3', 'CRPG', 2023, 'Party-based RPG with tactical combat and roleplay-driven storytelling.', 'https://www.ign.com/games/baldurs-gate-3', 'https://store.steampowered.com/app/1086940/Baldurs_Gate_3/'),
+('Hades', 'Roguelike', 2020, 'Fast, stylish roguelike action with mythic story and tight combat.', 'https://www.ign.com/games/hades', 'https://store.steampowered.com/app/1145360/Hades/'),
+('Stardew Valley', 'Simulation', 2016, 'Cozy farming and community life sim with surprising depth.', 'https://www.ign.com/games/stardew-valley', 'https://store.steampowered.com/app/413150/Stardew_Valley/'),
+('Hollow Knight', 'Metroidvania', 2017, 'Atmospheric adventure with precise combat and a haunting world.', 'https://www.ign.com/games/hollow-knight', 'https://store.steampowered.com/app/367520/Hollow_Knight/'),
+('Celeste', 'Platformer', 2018, 'Tough-but-fair platforming with a heartfelt story about perseverance.', 'https://www.ign.com/games/celeste', 'https://store.steampowered.com/app/504230/Celeste/'),
+('God of War', 'Action Adventure', 2018, 'Mythic action journey with brutal combat and a powerful father-son bond.', 'https://www.ign.com/games/god-of-war', 'https://store.steampowered.com/app/1593500/God_of_War/'),
+('Cyberpunk 2077', 'Action RPG', 2020, 'Neon-soaked open-world RPG about power, style, and survival.', 'https://www.ign.com/games/cyberpunk-2077', 'https://store.steampowered.com/app/1091500/Cyberpunk_2077/'),
+('Counter-Strike 2', 'FPS', 2023, 'Competitive tactical shooter where teamwork and precision rule.', 'https://www.ign.com/games/counter-strike-2', 'https://store.steampowered.com/app/730/CounterStrike_2/'),
+('Fortnite', 'Battle Royale', 2017, 'Fast-paced battle royale with building, squads, and constant updates.', 'https://www.ign.com/games/fortnite', 'https://store.steampowered.com/app/0/'),
+('League of Legends', 'MOBA', 2009, 'Team-based strategy battler with iconic champions and endless meta.', 'https://www.ign.com/games/league-of-legends', 'https://store.steampowered.com/app/0/'),
+('Apex Legends', 'Battle Royale', 2019, 'Squad-based hero shooter battle royale with slick movement and ping system.', 'https://www.ign.com/games/apex-legends', 'https://store.steampowered.com/app/1172470/Apex_Legends/'),
+('Overwatch 2', 'Hero Shooter', 2022, 'Team-based hero shooter built on roles, combos, and clutch plays.', 'https://www.ign.com/games/overwatch-2', 'https://store.steampowered.com/app/0/'),
+('Animal Crossing: New Horizons', 'Life Sim', 2020, 'Chill island life sim focused on collecting, decorating, and vibes.', 'https://www.ign.com/games/animal-crossing-new-horizons', 'https://store.steampowered.com/app/0/'),
+('Dark Souls III', 'Action RPG', 2016, 'Relentless action RPG with iconic bosses and satisfying mastery.', 'https://www.ign.com/games/dark-souls-iii', 'https://store.steampowered.com/app/374320/DARK_SOULS_III/'),
+('VALORANT', 'Tactical FPS', 2020, 'Ability-driven competitive shooter with sharp gunplay and team strategy.', 'https://www.ign.com/games/valorant', 'https://store.steampowered.com/app/0/');
+

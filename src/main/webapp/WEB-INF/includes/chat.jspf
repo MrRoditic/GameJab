@@ -1,0 +1,44 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%
+  Integer uidChat = (Integer) session.getAttribute("userId");
+%>
+<button class="chat-fab" type="button" data-chat-open title="Chat with Gamer Buddy" aria-label="Open chat">
+  <i class="fa-solid fa-message"></i>
+</button>
+
+<div class="modal" data-chat-modal aria-hidden="true" role="dialog" aria-labelledby="chat-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-title" id="chat-title">
+        <i class="fa-solid fa-robot" style="color: var(--accent);"></i>
+        Gamer Buddy
+      </div>
+      <button class="btn" type="button" data-chat-close aria-label="Close chat">
+        <i class="fa-solid fa-xmark"></i> Close
+      </button>
+    </div>
+    <div class="modal-body">
+      <% if (uidChat == null) { %>
+        <div class="msg bad">
+          <i class="fa-solid fa-lock"></i> Please login to use the chat feature.
+        </div>
+      <% } else { %>
+        <div class="chat-log" data-chat-log aria-live="polite">
+          <div class="bubble bot">
+            <i class="fa-solid fa-hand-wave" style="color: var(--accent);"></i> 
+            Hey there! Ask me for quick game suggestions or recommendations.
+          </div>
+        </div>
+        <div class="mini" data-chat-status style="margin-top: var(--space-sm); min-height: 1.2em;"></div>
+        <form class="chat-controls" data-chat-form>
+          <input type="text" data-chat-input placeholder="Try: suggest an RPG like Witcher..." maxlength="240" autocomplete="off" />
+          <button class="btn primary" type="submit">
+            <i class="fa-solid fa-paper-plane"></i> Send
+          </button>
+        </form>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+

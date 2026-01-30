@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" th:content="'Write a review for ' + ${game.name} + ' on GameJab.'" />
+    <title>GameJab - If You're Confused What To Nab</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/assets/styles.css}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script th:inline="javascript">window.__ctx = /*[[@{/}]]*/ '';</script>
+</head>
+
+<body>
+    <div th:replace="~{fragments/topbar :: topbar}"></div>
+
+    <main class="container">
+        <div class="auth-container">
+            <div class="panel">
+                <div class="pad">
+                    <!-- Header -->
+                    <div style="text-align: center; margin-bottom: var(--space-lg);">
+                        <div style="font-size: 2.5rem; color: var(--accent); margin-bottom: var(--space-sm);">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <h1 style="margin: 0; font-size: var(--font-size-2xl);"
+                            th:text="${existingReview != null ? 'Edit Your Review' : 'Write a Review'}">Write a Review
+                        </h1>
+                        <p style="margin: var(--space-xs) 0 0; color: var(--text-muted);">
+                            for <strong th:text="${game.name}">Game Name</strong>
+                        </p>
+                    </div>
+
+                    <!-- Messages -->
+                    <div th:if="${error}" class="msg bad mb-md">
+                        <i class="fa-solid fa-circle-exclamation"></i> <span th:text="${error}"></span>
+                    </div>
+
+                    <!-- Form -->
+                    <form class="form" th:action="@{/review}" method="post">
+                        <input type="hidden" name="gameId" th:value="${game.id}" />
+
+                        <div>
+                            <label for="rating">Rating</label>
+                            <select id="rating" name="rating" required>
+                                <option value="">Select rating...</option>
+                                <option value="5" th:selected="${existingReview?.rating == 5}">⭐⭐⭐⭐⭐ (5 - Amazing)
+                                </option>
+                                <option value="4" th:selected="${existingReview?.rating == 4}">⭐⭐⭐⭐ (4 - Great)</option>
+                                <option value="3" th:selected="${existingReview?.rating == 3}">⭐⭐⭐ (3 - Good)</option>
+                                <option value="2" th:selected="${existingReview?.rating == 2}">⭐⭐ (2 - Fair)</option>
+                                <option value="1" th:selected="${existingReview?.rating == 1}">⭐ (1 - Poor)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="reviewText">Your Review</label>
+                            <textarea id="reviewText" name="reviewText" required rows="6" maxlength="2000"
+                                placeholder="Share your thoughts about this game..."
+                                th:text="${existingReview?.reviewText}"></textarea>
+                            <div class="help">
+                                <i class="fa-solid fa-info-circle"></i> Be honest and constructive. Max 2000 characters.
+                            </div>
+                        </div>
+
+                        <button class="btn primary" type="submit" style="width: 100%;">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span th:text="${existingReview != null ? 'Update Review' : 'Submit Review'}">Submit
+                                Review</span>
+                        </button>
+                    </form>
+
+                    <div class="hr"></div>
+
+                    <a class="btn" th:href="@{/game(id=${game.id})}" style="width: 100%; text-align: center;">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Game
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    <script th:src="@{/assets/app.js}"></script>
+</body>
+
+</html>

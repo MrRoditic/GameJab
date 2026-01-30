@@ -1,0 +1,25 @@
+<header class="topbar" th:fragment="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" th:href="@{/}">
+      <img src="/assets/gamejab-logo.png" alt="GameJab logo" class="brand-logo" />
+    </a>
+
+    <nav class="nav">
+      <a th:href="@{/}"><i class="fa-solid fa-gamepad"></i> Games</a>
+      <a th:href="@{/forum}"><i class="fa-solid fa-comments"></i> Forum</a>
+      <a href="https://store.steampowered.com/" target="_blank" rel="noreferrer"><i class="fa-brands fa-steam"></i>
+        Steam</a>
+      <a href="https://www.ign.com/games" target="_blank" rel="noreferrer"><i class="fa-solid fa-newspaper"></i> IGN</a>
+
+      <th:block th:if="${session.userId == null}">
+        <a class="cta" th:href="@{/login}"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+        <a th:href="@{/register}"><i class="fa-solid fa-user-plus"></i> Register</a>
+      </th:block>
+      <th:block th:unless="${session.userId == null}">
+        <a class="cta" th:href="@{/profile}"><i class="fa-solid fa-user"></i> <span
+            th:text="${session.username}">User</span></a>
+        <a th:href="@{/logout}"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+      </th:block>
+    </nav>
+  </div>
+</header>

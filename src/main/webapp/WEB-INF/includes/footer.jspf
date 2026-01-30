@@ -1,0 +1,11 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<footer class="footer">
+  <div class="container">
+    <p class="mini">
+      <span style="color: var(--accent);">●</span> 
+      GameJab MVP • Built with <i class="fa-solid fa-heart" style="color: var(--danger); font-size: 0.8em;"></i> for a school IT practical • Dark theme by default
+    </p>
+  </div>
+</footer>
+
+
